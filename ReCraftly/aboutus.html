@@ -16,25 +16,44 @@
       color: #333;
     }
 
-    header {
-      background-color: #fce4ec;
-      padding: 20px 0;
-      text-align: center;
-      color: black;
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
 
-    header h1 {
-      margin: 0;
+    .logo {
+      height: 60px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .page-title {
+      text-align: center;
       font-size: 50px;
       color: #31383f;
       font-family: "Dancing Script", cursive;
+      margin: 40px 0;
     }
 
     .container {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 30px;
-      padding: 50px;
+      padding: 0 50px 50px 50px;
     }
 
     .card {
@@ -68,22 +87,46 @@
     }
 
     footer {
-      background-color: #fce4ec;
+      background-color: #333;
+      color: white;
+      padding: 30px 0;
       text-align: center;
-      padding: 15px;
-      color: #31383f;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      color: white;
+      margin: 0 10px;
+      font-size: 24px;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Why Choose ReCraftly...!!!</h1>
+  <header class="main-header">
+    <img src="logo.png" alt="ReCraftly Logo" class="logo">
+    <nav class="nav-links">
+      <a href="homepage.html">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="upload.html">Upload</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="login.html">Login</a>
+    </nav>
   </header>
 
-  <div class="container">
+  <h1 class="page-title">Why Choose ReCraftly...!!!</h1>
 
-    
+  <div class="container">
     <div class="card">
       <i class='bx bx-recycle'></i>
       <h3>Encourages Sustainability</h3>
@@ -125,11 +168,18 @@
       <h3>User-Friendly Web Platform</h3>
       <p>Simple, intuitive design that’s accessible to all age groups, even beginners.</p>
     </div>
-
   </div>
 
   <footer>
-    &copy; 📞 Contact us: +91 7249048183 | ✉️ Email: Recraftlyforyou@gmail.com
+    <div class="footer-content">
+      <p>&copy; 2025 ReCraftly. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class='bx bxl-facebook'></i></a>
+        <a href="#"><i class='bx bxl-twitter'></i></a>
+        <a href="#"><i class='bx bxl-instagram'></i></a>
+      </div>
+      <p>📞 Contact us: +91 7249048183 | ✉️ Email: Recraftlyforyou@gmail.com</p>
+    </div>
   </footer>
 
 </body>
