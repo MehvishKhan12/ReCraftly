@@ -67,6 +67,73 @@
       text-align: center;
     }
 
+    .comments-section {
+      padding: 20px;
+      border-top: 1px solid #eee;
+      background-color: #fcfcfc;
+    }
+
+    .comments-list {
+      margin-top: 15px;
+      max-height: 150px; /* Limit height for scroll */
+      overflow-y: auto;
+      border: 1px solid #eee;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .comment {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .comment:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .comment-author {
+      font-weight: bold;
+      color: #555;
+      font-size: 0.9em;
+    }
+
+    .comment-text {
+      font-size: 0.95em;
+      color: #333;
+    }
+
+    .comment-form {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comment-form input,
+    .comment-form textarea {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .comment-form button {
+      background-color: #31383f;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .comment-form button:hover {
+      background-color: #555;
+    }
+
     footer {
       background-color: #fce4ec;
       text-align: center;
@@ -103,13 +170,106 @@
             img.src = 'http://localhost:3000/upload/' + item._id;
             const description = document.createElement('p');
             description.textContent = item.description;
+
+            const commentsSection = document.createElement('div');
+            commentsSection.className = 'comments-section';
+
+            const commentsTitle = document.createElement('h3');
+            commentsTitle.textContent = 'Comments:';
+
+            const commentsList = document.createElement('div');
+            commentsList.className = 'comments-list';
+            commentsList.id = `comments-list-${item._id}`;
+
+            const commentForm = document.createElement('form');
+            commentForm.className = 'comment-form';
+            commentForm.onsubmit = function(event) {
+              event.preventDefault();
+              addComment(item._id, commentsList, commentForm);
+            };
+
+            const authorInput = document.createElement('input');
+            authorInput.type = 'text';
+            authorInput.placeholder = 'Your Name (Optional)';
+            authorInput.id = `author-${item._id}`;
+
+            const commentTextInput = document.createElement('textarea');
+            commentTextInput.placeholder = 'Add a comment...';
+            commentTextInput.rows = '2';
+            commentTextInput.id = `comment-text-${item._id}`;
+
+            const submitButton = document.createElement('button');
+            submitButton.type = 'submit';
+            submitButton.textContent = 'Post Comment';
+
+            commentForm.appendChild(authorInput);
+            commentForm.appendChild(commentTextInput);
+            commentForm.appendChild(submitButton);
+
+            commentsSection.appendChild(commentsTitle);
+            commentsSection.appendChild(commentsList);
+            commentsSection.appendChild(commentForm);
+
             galleryItem.appendChild(img);
             galleryItem.appendChild(description);
+            galleryItem.appendChild(commentsSection);
             gallery.appendChild(galleryItem);
+
+            fetchComments(item._id, commentsList);
           });
         })
         .catch(error => console.error('Error fetching images:', error));
     });
+
+    async function fetchComments(uploadId, commentsListElement) {
+      try {
+        const response = await fetch(`http://localhost:3000/comments/${uploadId}`);
+        const comments = await response.json();
+        commentsListElement.innerHTML = ''; // Clear existing comments
+        comments.forEach(comment => {
+          const commentDiv = document.createElement('div');
+          commentDiv.className = 'comment';
+          commentDiv.innerHTML = `<span class="comment-author">${comment.author || 'Anonymous'}:</span> <span class="comment-text">${comment.text}</span>`;
+          commentsListElement.appendChild(commentDiv);
+        });
+      } catch (error) {
+        console.error('Error fetching comments:', error);
+      }
+    }
+
+    async function addComment(uploadId, commentsListElement, commentFormElement) {
+      const authorInput = document.getElementById(`author-${uploadId}`);
+      const commentTextInput = document.getElementById(`comment-text-${uploadId}`);
+
+      const author = authorInput.value.trim();
+      const text = commentTextInput.value.trim();
+
+      if (!text) {
+        alert('Comment cannot be empty.');
+        return;
+      }
+
+      try {
+        const response = await fetch(`http://localhost:3000/comments/${uploadId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ text, author })
+        });
+
+        if (response.ok) {
+          commentTextInput.value = ''; // Clear comment input
+          authorInput.value = ''; // Clear author input
+          fetchComments(uploadId, commentsListElement); // Refresh comments
+        } else {
+          alert('Failed to post comment.');
+        }
+      } catch (error) {
+        console.error('Error posting comment:', error);
+        alert('Error posting comment.');
+      }
+    }
   </script>
 
 </body>

@@ -9,7 +9,8 @@ const uploadImage = async (req, res) => {
     const newUpload = new Upload({
       description: req.body.description,
       data: req.file.buffer,
-      contentType: req.file.mimetype
+      contentType: req.file.mimetype,
+      author: req.body.author || 'Anonymous' // Save author
     });
 
     await newUpload.save();
@@ -25,6 +26,16 @@ const getUploads = async (req, res) => {
     res.status(200).json(uploads);
   } catch (error) {
     res.status(500).send('Error fetching data: ' + error.message);
+  }
+};
+
+const getUploadsByAuthor = async (req, res) => {
+  try {
+    const { authorName } = req.params;
+    const uploads = await Upload.find({ author: authorName }).sort({ createdAt: 'desc' });
+    res.status(200).json(uploads);
+  } catch (error) {
+    res.status(500).send('Error fetching uploads by author: ' + error.message);
   }
 };
 
@@ -44,5 +55,6 @@ const getImage = async (req, res) => {
 module.exports = {
   uploadImage,
   getUploads,
+  getUploadsByAuthor,
   getImage
 };
