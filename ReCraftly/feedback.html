@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReCraftly Feedback Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f9f9f9;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInBody 1s ease-in-out; /* fade in page */
+    }
+
+    /* Logo watermark on full screen */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("C:/Users/CITS/Desktop/ReCraftly/logo.png") no-repeat center;
+      background-size: 100%;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .feedback-form {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      transform: translateY(30px);
+      opacity: 0;
+      animation: fadeUp 1s ease-in-out forwards; /* form slides up */
+    }
+
+    .feedback-form h2 {
+      margin-bottom: 20px;
+      color: #333;
+      transition: color 0.3s ease;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea,
+    .feedback-form button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: all 0.3s ease; /* smooth hover/focus */
+    }
+
+    .feedback-form input:focus,
+    .feedback-form textarea:focus {
+      border-color: #dd8ea4;
+      box-shadow: 0 0 8px rgba(221, 142, 164, 0.5);
+      outline: none;
+    }
+
+    .feedback-form textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .feedback-form button {
+      background: #dd8ea4;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .feedback-form button:hover {
+      background: #e06c8d;
+      transform: scale(1.05); /* button pop effect */
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <form class="feedback-form" action="thankyou.html">
+    <h2>Help us get better...!!!</h2>
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="feedback" placeholder="Write your feedback..." required></textarea>
+    <button type="submit"><strong>Submit</strong></button>
+  </form>
+
+</body>
+</html>

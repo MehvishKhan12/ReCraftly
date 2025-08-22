@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Signup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 800px;
+      height: 450px;
+      background: white;
+      display: flex;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Light shadow */
+    }
+
+    /* Animation Keyframes */
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .form-box {
+      width: 50%;
+      padding: 40px;
+      animation: slideInLeft 0.8s ease-out;
+      background-color: white;
+    }
+
+    .form-box h2 {
+      margin-bottom: 20px;
+      color: #31383f;
+    }
+
+    .input-box {
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px 10px 10px 35px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .input-box label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+    }
+
+    .input-box i {
+      position: absolute;
+      top: 35px;
+      left: 10px;
+      color: #666;
+    }
+
+    .form-box button {
+      padding: 10px 25px;
+      background-color: #31383f;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .form-box button:hover {
+      background-color: #1f2326;
+    }
+
+    .right-panel {
+      width: 50%;
+      background: #fcc4ff;
+      color: rgb(159, 76, 158);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px;
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    .right-panel h2 {
+      margin-bottom: 10px;
+     font-family: "Dancing Script", cursive;
+     font-size: 70px;
+     
+    }
+
+
+    .right-panel p {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 25px;
+    }
+
+    .right-panel a {
+      color: #af51b3;
+      background: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .right-panel a:hover {
+      background: #f2e9eb;
+    }
+
+    /* Base style for both buttons */
+    button,
+    .right-panel a {
+      background-color: #ffffff;
+      color: #31383f;
+      font-family: 'Raleway', sans-serif;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease,
+                  color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  transform 0.3s ease;
+      margin-top: 20px;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    button:hover,
+    .right-panel a:hover {
+      background-color: #31383f;
+      color: #ffffff;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .admin-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #31383f;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .admin-btn:hover {
+      background-color: #1f2326;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 24px;
+      color: white;
+      background-color: #31383f;
+      border-radius: 50%;
+      padding: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transition: background-color 0.3s;
+    }
+
+    .back-arrow:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+<a href="HomePage.html" class="back-arrow">
+  <i class='bx bx-arrow-back'></i>
+</a>
+
+<button class="admin-btn" onclick="location.href='adminlogin.html'">Admin</button>
+
+<div class="container">
+  <!-- Left: Sign In Form -->
+  <div class="form-box">
+    <h2>Sign In</h2>
+    <div class="input-box">
+      <label>Username</label>
+      <i class='bx bxs-envelope'></i>
+      <input type="email" required>
+    </div>
+    <div class="input-box">
+      <label>Password</label>
+      <i class='bx bxs-lock-alt'></i>
+      <input type="password" required>
+    </div>
+    <button>Log In</button>
+  </div>
+
+  <!-- Right: Sign Up Call -->
+  <div class="right-panel">
+    <h2>Hello...!!!</h2>
+    <p>Welcome to ReCraftly.</p>
+    <a href="SignUp.html">SIGN UP</a>
+  </div>
+</div>
+
+</body>
+</html>

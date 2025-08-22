@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ReCraftly - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Raleway&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    body {
+      background: url("lavender.png") no-repeat center center/cover;
+      position: relative;
+      color: #333;
+    }
+
+    
+
+    .content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    nav {
+      position: absolute;
+     padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: calc(100% - 50px);
+      z-index: 10;
+      font-size: 20px;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      color: #222;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 2px #fff;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      background-color: #000; /* black button */
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #333;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .tagline {
+        font-size: 1.2rem;
+      }
+
+      .btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+      }
+
+      .nav-links a {
+        margin: 0 8px;
+        font-size: 0.9rem;
+      }
+
+      .logo {
+        height: 40px;
+      }
+
+    }
+    .features {
+  display: flex;
+  margin-top: 50px;
+  justify-content: space-around;
+  align-items: stretch;
+  padding: 60px 10%;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 1;
+  position: relative;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.feature-box {
+  background: #31383f;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  width: 30%;
+  margin: 10px;
+  transition: transform 0.3s ease;
+}
+
+
+.feature-box h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.feature-box p {
+  font-size: 1rem;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .feature-box {
+    width: 80%;
+    margin-bottom: 20px;
+  }
+}
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: white;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+   padding: 0%;
+  margin: 0%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  justify-content: flex-end;
+}
+
+.logo {
+  height: 90px; 
+  padding: 0%;
+  margin: 0%;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  
+
+  <header class="main-header">
+  <nav class="nav-links">
+    <a href="login.html">Login</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="#products">View Products</a>
+  </nav>
+  <img src="logo.png" alt="ReCraftly Logo" class="logo">
+</header>
+
+
+  <div class="content">
+    
+  </div>
+
+  <section class="features">
+  <div class="feature-box">
+    <h3>Eco-Friendly</h3>
+    <p>Promoting sustainable reuse of materials and reducing waste.</p>
+  </div>
+  <div class="feature-box">
+    <h3>Creative Ideas</h3>
+    <p>Get inspired with unique DIY suggestions from the community.</p>
+  </div>
+  <div class="feature-box">
+    <h3>Community Driven</h3>
+    <p>Engage with a vibrant group that cares about recycling and craft.</p>
+  </div>
+</section>
+
+<footer style="background-color: #222; color: white; text-align: center; padding: 20px 10px; ">
+  <p>&copy; 2025 ReCraftly. All rights reserved.</p>
+ 
+</footer>
+
+</body>
+</html>
