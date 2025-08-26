@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - ReCraftly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Raleway', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    .admin-header {
+      background-color: #31383f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 1.8em;
+      color: #31383f;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+      background-color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .data-table th {
+      background-color: #fce4ec;
+      color: #31383f;
+      font-weight: bold;
+    }
+
+    .data-table tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    .delete-btn {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+
+    .logout-btn {
+      background-color: #555;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      margin-top: 20px;
+      float: right;
+      transition: background-color 0.3s;
+    }
+
+    .logout-btn:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-header">
+    Admin Panel
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="admin-container">
+    <h2 class="section-title">Users</h2>
+    <table class="data-table" id="usersTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- User data will be loaded here -->
+      </tbody>
+    </table>
+
+    <h2 class="section-title">Uploaded Items</h2>
+    <table class="data-table" id="uploadsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Description</th>
+          <th>Author</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Uploaded item data will be loaded here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const token = localStorage.getItem('adminToken');
+      if (!token) {
+        window.location.href = 'adminlogin.html'; // Redirect to login if no token
+        return;
+      }
+
+      document.getElementById('logoutBtn').addEventListener('click', function() {
+        localStorage.removeItem('adminToken');
+        window.location.href = 'adminlogin.html';
+      });
+
+      async function fetchData(url) {
+        const response = await fetch(url, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        if (!response.ok) {
+          if (response.status === 401 || response.status === 403) {
+            alert('Session expired or unauthorized. Please log in again.');
+            localStorage.removeItem('adminToken');
+            window.location.href = 'adminlogin.html';
+          }
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      }
+
+      async function deleteData(url) {
+        const response = await fetch(url, {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        if (!response.ok) {
+          if (response.status === 401 || response.status === 403) {
+            alert('Session expired or unauthorized. Please log in again.');
+            localStorage.removeItem('adminToken');
+            window.location.href = 'adminlogin.html';
+          }
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      }
+
+      async function loadUsers() {
+        try {
+          const users = await fetchData('http://localhost:3000/admin/users');
+          const usersTableBody = document.getElementById('usersTable').querySelector('tbody');
+          usersTableBody.innerHTML = '';
+          users.forEach(user => {
+            const row = usersTableBody.insertRow();
+            row.insertCell().textContent = user._id;
+            row.insertCell().textContent = user.username;
+            row.insertCell().textContent = user.role;
+            const actionCell = row.insertCell();
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.onclick = async () => {
+              if (confirm(`Are you sure you want to delete user ${user.username}?`)) {
+                await deleteData(`http://localhost:3000/admin/users/${user._id}`);
+                loadUsers();
+                loadUploads(); // Reload uploads as well, in case user had uploads
+              }
+            };
+            actionCell.appendChild(deleteBtn);
+          });
+        } catch (error) {
+          console.error('Error loading users:', error);
+        }
+      }
+
+      async function loadUploads() {
+        try {
+          const uploads = await fetchData('http://localhost:3000/upload'); // Using existing upload endpoint
+          const uploadsTableBody = document.getElementById('uploadsTable').querySelector('tbody');
+          uploadsTableBody.innerHTML = '';
+          uploads.forEach(upload => {
+            const row = uploadsTableBody.insertRow();
+            row.insertCell().textContent = upload._id;
+            row.insertCell().textContent = upload.description;
+            row.insertCell().textContent = upload.author;
+            const actionCell = row.insertCell();
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.onclick = async () => {
+              if (confirm(`Are you sure you want to delete upload ${upload._id}?`)) {
+                await deleteData(`http://localhost:3000/admin/uploads/${upload._id}`);
+                loadUploads();
+              }
+            };
+            actionCell.appendChild(deleteBtn);
+          });
+        } catch (error) {
+          console.error('Error loading uploads:', error);
+        }
+      }
+
+      loadUsers();
+      loadUploads();
+    });
+  </script>
+
+</body>
+</html>
