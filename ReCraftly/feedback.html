@@ -1,195 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReCraftly Feedback Form</title>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReCraftly Feedback Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #f9f9f9;
-      position: relative;
-      overflow: hidden;
-      animation: fadeInBody 1s ease-in-out; /* fade in page */
-    }
+<style>
+  body {
+    font-family: 'Raleway', sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    animation: fadeInBody 1s ease-in-out;
+  }
 
-    /* Logo watermark on full screen */
-    body::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url("C:/Users/CITS/Desktop/ReCraftly/logo.png") no-repeat center;
-      background-size: 100%;
-      opacity: 0.5;
-      z-index: -1;
-    }
+  .feedback-form {
+    background:linear-gradient(white,rgb(211, 211, 248));
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    max-width: 450px;
+    width: 100%;
+    transform: translateY(30px);
+    opacity: 0;
+    animation: fadeUp 1s ease-in-out forwards;
+  }
 
-    .feedback-form {
-      background: rgba(255, 255, 255, 0.95);
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-      transform: translateY(30px);
-      opacity: 0;
-      animation: fadeUp 1s ease-in-out forwards; /* form slides up */
-    }
+  .feedback-form h2 {
+    margin-bottom: 25px;
+    color: #333;
+    text-align: center;
+  }
 
-    .feedback-form h2 {
-      margin-bottom: 20px;
-      color: #333;
-      transition: color 0.3s ease;
-    }
+  /* Flex container for label + input/textarea */
+  .input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
 
-    .feedback-form input,
-    .feedback-form textarea,
-    .feedback-form button {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 14px;
-      transition: all 0.3s ease; /* smooth hover/focus */
-    }
+  .input-group label {
+    width: 100px;         /* fixed label width */
+    text-align: left;      /* label text alignment */
+    margin-right: 10px;
+    font-weight: bold;
+    color: #333;
+  }
 
-    .feedback-form input:focus,
-    .feedback-form textarea:focus {
-      border-color: #dd8ea4;
-      box-shadow: 0 0 8px rgba(221, 142, 164, 0.5);
-      outline: none;
-    }
+  .input-group input,
+  .input-group textarea {
+    flex: 1;              /* input takes remaining space */
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
 
-    .feedback-form textarea {
-      resize: none;
-      height: 100px;
-    }
+  .input-group input:focus,
+  .input-group textarea:focus {
+    border-color: #000;
+    box-shadow: 0 0 8px rgba(0,0,0,0.3);
+    outline: none;
+  }
 
-    .feedback-form button {
-      background: #dd8ea4;
-      color: white;
-      border: none;
-      cursor: pointer;
-      font-size: 16px;
-    }
+  .feedback-form textarea {
+    resize: none;
+    height: 100px;
+  }
 
-    .feedback-form button:hover {
-      background: #e06c8d;
-      transform: scale(1.05); /* button pop effect */
-    }
+  /* Submit button aligned right like Log In button */
+  .feedback-form button {
+    width: 100px;
+    height: 40px;
+    padding: 7px 5px;
+    background-color: #31383f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    
+    transition: background-color 0.3s ease;
+    float: right;  /* right-align button */
+    margin-top: 10px;
+  }
 
-    /* Animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+  .feedback-form button:hover {
+    background-color: #31383f;
+      color: #ffffff;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      transform: translateY(-2px);
 
-    @keyframes fadeInBody {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+  }
 
-    .main-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 30px;
-      background-color: white;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 10;
-    }
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-    .logo {
-      height: 60px;
-      width: auto;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: #333;
-      font-weight: 500;
-    }
-
-    footer {
-      background-color: #333;
-      color: white;
-      padding: 30px 0;
-      text-align: center;
-    }
-
-    .footer-content {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .social-links {
-      margin-top: 15px;
-    }
-
-    .social-links a {
-      color: white;
-      margin: 0 10px;
-      font-size: 24px;
-      text-decoration: none;
-    }
-  </style>
+  @keyframes fadeInBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
 </head>
 <body>
 
-  <header class="main-header">
-    <img src="logo.png" alt="ReCraftly Logo" class="logo">
-    <nav class="nav-links">
-      <a href="homepage.html">Home</a>
-      <a href="aboutus.html">About Us</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="upload.html">Upload</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="login.html">Login</a>
-      <a href="profile.html">Profile</a>
-    </nav>
-  </header>
+<form class="feedback-form" action="thankyou.html">
+  <h2>Help us get better...!!!</h2>
 
-  <form class="feedback-form" action="thankyou.html">
-    <h2>Help us get better...!!!</h2>
-    <input type="text" name="name" placeholder="Your Name" required>
-    <input type="email" name="email" placeholder="Your Email" required>
-    <textarea name="feedback" placeholder="Write your feedback..." required></textarea>
-    <button type="submit"><strong>Submit</strong></button>
-  </form>
+  <div class="input-group">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Your Name" required>
+  </div>
 
-  <footer>
-    <div class="footer-content">
-      <p>&copy; 2025 ReCraftly. All rights reserved.</p>
-      <div class="social-links">
-        <a href="#"><i class='bx bxl-facebook'></i></a>
-        <a href="#"><i class='bx bxl-twitter'></i></a>
-        <a href="#"><i class='bx bxl-instagram'></i></a>
-      </div>
-      <p>📞 Contact us: +91 7249048183 | ✉️ Email: Recraftlyforyou@gmail.com</p>
-    </div>
-  </footer>
+  <div class="input-group">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Your Email" required>
+  </div>
+
+  <div class="input-group">
+    <label for="feedback">Feedback:</label>
+    <textarea id="feedback" name="feedback" placeholder="Write your feedback..." required></textarea>
+  </div>
+
+  <button type="submit"><strong>Submit</strong></button>
+</form>
 
 </body>
 </html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ReCraftly – A Creative Journey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #7e57c2;
+      --purple-dark: #5e35b1;
+      --lavender: #f3e5f5;
+      --bg: #fff8fc;
+      --text: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(to right, var(--purple), var(--purple-dark));
+      background-image: linear-gradient(to right, rgba(126, 87, 194, 0.7), rgba(94, 53, 177, 0.7)), 
+    url('indexbackground.png') ;
+      background-repeat: no-repeat;
+      background-size: cover;
+      opacity: 0.9;
+      color: white;
+      padding: 30px 20px 80px;;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      margin-top: 70px;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    .hero button {
+      margin-top: 100px;
+      background: white;
+      color: var(--purple);
+      font-weight: bold;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .hero button:hover {
+      background: var(--lavender);
+    }
+
+    section {
+      padding: 80px 20px 60px;
+    }
+
+    section h2 {
+      text-align: center;
+      color: var(--purple-dark);
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .section-text {
+      text-align: center;
+      font-size: 1.05rem;
+      max-width: 750px;
+      margin: 0 auto;
+      color: #444;
+    }
+
+    .steps, .transform-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 40px;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--lavender);
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      width: 260px;
+    }
+
+    .step-card img {
+      width: 100px;
+      margin-bottom: 15px;
+      
+    }
+
+    .step-card h3 {
+      color: var(--purple-dark);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .transform-cards img {
+      width: 220px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--lavender);
+    }
+
+    footer {
+      background: var(--purple-dark);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .nav-bar {
+     box-shadow: inset 0 -10px 10px -10px rgba(0, 0, 0, 0.5);
+    display: flex;               
+    justify-content: space-evenly;   
+    gap: 20px;   
+    text-align: center;               
+    background-color:white;     
+    padding: 10px 0;           
+  }
+
+  .nav-bar a {
+    width: 100vw;
+    font-family: "Titillium Web", sans-serif;
+    font-size: 25px;
+    color: #000000;                
+    text-decoration: none;       
+    font-weight: bold;
+    padding-top: 10px;
+    padding-bottom: 10px;          
+    border-bottom: 2px solid transparent; 
+  }
+
+  .nav-bar a:hover {
+     border-bottom-color: #000000;     
+  }
+
+    @media (max-width: 768px) {
+      .step-card, .transform-cards img {
+        width: 90%;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero img {
+        display: none;
+      }
+
+     
+    }
+  </style>
+</head>
+<body>
+<div class="nav-bar">
+       <img src="logo.png" alt="ReCraftly" style="width: 140px; max-width: 30vw; ">
+        <a href="login.html">Login </a>
+        <a href="upload.html">Uploads </a>
+        <a href="aboutus.html">About Us </a>
+        <a href="admin.html">Admin </a>
+        <a href="feedback.html">Feedback </a>
+        <a href="gallery.html">Gallery </a>
+        <a href="profile.html">Profile </a>
+       
+    </div>
+  <!-- HERO -->
+  <div class="hero fade">
+      
+    
+    <h1>!!! A Creative Journey from Waste to Wonder !!!</h1>
+    <p>Dive into the world of upcycling and discover how everyday items can be transformed into unique, sustainable creations.</p>
+    <button>Join Now</button>
+ 
+  </div>
+  
+  <!-- WHAT IS UPCYCLING -->
+  <section class="fade">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px;">
+      <div style="flex: 1; min-width: 300px;">
+        <h2>What is Upcycling?</h2>
+        <p class="section-text">
+          Upcycling is the creative process of transforming waste materials into new, functional, and aesthetically pleasing items. It’s a sustainable approach to reduce waste and give new life to old things.
+        </p>
+      </div>
+      <div style="flex: 1; min-width: 500px; text-align: center;">
+        <img src="lightbulb.jpeg" alt="Upcycling Lightbulb Icon" style="width: 300px; max-width: 100%;">
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="fade">
+    <div class="container">
+      <h2>!!!   How It Works   !!!</h2>
+      <div class="steps" style="justify-content: space-evenly;">
+        <div class="step-card">
+          <img src="iiconupload.jpeg" alt="Upload Icon" />
+          <h3>Upload Items</h3>
+          <p>Share images of items you'd like to reuse or transform.</p>
+        </div>
+        <div class="step-card">
+          <img src="discoveridea.jpeg" alt="Ideas Icon" />
+          <h3>Discover Ideas</h3>
+          <p>Browse creative suggestions and inspiration from the community.</p>
+        </div>
+        <div class="step-card">
+          <img src="givefeedback.jpeg" alt="Feedback Icon" />
+          <h3>Give Feedback</h3>
+          <p>Comment and vote on ideas to support sustainable practices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSFORMATIONS -->
+  <section class="fade" style="justify-content: space-evenly;">
+    <div class="container" >
+      <h2>!!!   Transformations   !!!</h2>
+      <p class="section-text">Discover inspiring upcycling projects that give new life to everyday items.</p>
+      <div class="transform-cards">
+        <img src="icon-bag.jpeg" alt="Tote Bag" />
+        <img src="icon-clock.jpeg" alt="Clock Wall Art" />
+        <img src="bottle-planter.jpeg" alt="Bottle Planter" />
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY UPCYCLING -->
+  <section class="fade">
+    <div class="container">
+      <h2>!!!   Why Upcycling Matters   !!!</h2>
+      <p class="section-text">
+        Upcycling reduces waste, saves resources, and sparks creativity. By reimagining what we already have, we build a better future — one item at a time.
+      </p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="fade">
+    <div class="container">
+      <h2>!!!   What Our Users Say   !!!</h2>
+      <div class="steps" >
+        <div class="step-card">
+          <h3>SOHAIL SAYYED.</h3>
+          <p>"ReCraftly helped me turn my old jeans into something stylish and useful. I love it!"</p>
+        </div>
+        <div class="step-card">
+          <h3>MEHVISH KHAN.</h3>
+          <p>"This platform is perfect for creative minds. Ive found so many cool ideas!"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="fade" >
+    <div class="container">
+      <h2>Our Impact</h2>
+      <div class="steps">
+        <div class="step-card">
+          <h3>10,000+</h3>
+          <p>Items Upcycled</p>
+        </div>
+        <div class="step-card">
+          <h3>5,500+</h3>
+          <p>Active Users</p>
+        </div>
+        <div class="step-card">
+          <h3>500+</h3>
+          <p>Ideas Shared</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="fade">
+    <div class="container" style="text-align:center;">
+      <h2>Join the Movement</h2>
+      <p class="section-text">
+        Stay inspired. Get updates and creative tips from ReCraftly right in your inbox.
+      </p>
+      <form style="margin-top: 20px;">
+        <input type="email" placeholder="Enter your email" style="padding: 12px 16px; width: 250px; border-radius: 6px; border: 2px solid var(--lavender); font-size: 1rem;">
+        <button type="submit" style="padding: 12px 20px; border: none; border-radius: 6px; background: var(--purple); color: white; font-weight: bold; margin-left: 10px; cursor: pointer;">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 ReCraftly. Designed with ❤️ by Mehvish & Sohail – TY BBA(CA).
+  </footer>
+
+  <!-- SCROLL ANIMATION SCRIPT -->
+  <script>
+    const fadeEls = document.querySelectorAll(".fade");
+    function handleScroll() {
+      fadeEls.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          el.classList.add("show");
+        }
+      });
+    }
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("load", handleScroll);
+  </script>
+
+</body>
+</html>
